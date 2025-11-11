@@ -55,7 +55,7 @@ public class LoginController {
 		} catch (BadCredentialsException e) {
 			return ResponseEntity.ok(new AuthenticationResponse(null,"Inivalid Credentials"));
 		}
-		
+		System.out.println("This is test");
 		final UserDetails userDetails = myUserDetailsService.loadUserByUsername(request.getUsername());
 		final String jwt = jwtUtil.generateToken(userDetails);
 		return ResponseEntity.ok(new AuthenticationResponse(jwt));
